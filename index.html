@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali - Ek Shubh Kamna!</title>
+    <style>
+        /* --------------- Basic Styles --------------- */
+        body {
+            font-family: 'Lohit Gujarati', 'Arial', sans-serif; /* Font inspired by Indian scripts */
+            background: linear-gradient(to bottom, #ffebcd, #ffe4b5); /* Soft, warm gradient for Diwali */
+            color: #8b4513; /* Saddle Brown for a traditional feel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; /* Hide overflow for effects */
+            position: relative; /* For positioning background elements */
+        }
+
+        /* --------------- Religious Theme Background --------------- */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mandala_Art_by_Vikram_Bhatt.png/1200px-Mandala_Art_by_Vikram_Bhatt.png') center center repeat; /* Example Mandala background */
+            opacity: 0.15; /* Subtle effect */
+            z-index: 0;
+            background-size: 300px; /* Adjust size of the mandala pattern */
+        }
+
+        /* --------------- Main Container --------------- */
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            width: 95%;
+            position: relative; /* For z-index */
+            z-index: 2;
+            border: 3px solid #daa520; /* Goldenrod border */
+        }
+
+        h1 {
+            color: #b8860b; /* Dark Goldenrod for primary headings */
+            margin-bottom: 25px;
+            font-size: 3em;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --------------- Lakshmi Animation --------------- */
+        .animation-container {
+            margin-bottom: 25px;
+            padding: 10px;
+            background-color: rgba(255, 240, 200, 0.7); /* Light yellow for accent */
+            border-radius: 15px;
+        }
+        .animation-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 4px solid #daa520; /* Goldenrod border */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --------------- Sections (Input, Share, Greeting) --------------- */
+        .input-section, .share-section, .greeting-section {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #daa520; /* Dashed goldenrod border */
+            border-radius: 15px;
+            background-color: rgba(255, 255, 224, 0.8); /* Light goldenrod yellow */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #8b4513;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            border: 1px solid #bc8f8f; /* Rosy brown border */
+            border-radius: 8px;
+            width: calc(100% - 24px); /* Account for padding and border */
+            margin-bottom: 20px;
+            font-size: 1.15em;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus {
+            border-color: #b8860b; /* Dark goldenrod on focus */
+            outline: none;
+        }
+
+        button {
+            background-color: #daa520; /* Goldenrod button */
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.15em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        button:hover {
+            background-color: #b8860b; /* Darker gold on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+        }
+        button:active {
+            transform: translateY(0); /* Press down effect */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* WhatsApp Share Button Style */
+        .whatsapp-share-button {
+            background-color: #25D366; /* WhatsApp green */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: inline-flex; /* For logo and text alignment */
+            align-items: center;
+            gap: 8px; /* Space between logo and text */
+        }
+        .whatsapp-share-button:hover {
+            background-color: #128C7E; /* Darker green on hover */
+            transform: translateY(-2px);
+        }
+        .whatsapp-share-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .whatsapp-share-button img {
+            width: 24px; /* WhatsApp logo size */
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        #shareLink {
+            word-break: break-all;
+            font-size: 0.95em;
+            color: #0056b3; /* Dark blue for links */
+            text-decoration: underline;
+            font-weight: bold;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block; /* To allow padding */
+            margin-top: 10px;
+            margin-bottom: 20px; /* Add margin below link */
+        }
+
+        .hidden {
+            display: none !important; /* Use !important for clarity */
+        }
+
+        /* --------------- Firecracker Effects --------------- */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0);
+            animation: firework-animation 2s forwards; /* 'forwards' keeps the final state */
+        }
+
+        /* Specific firework colors */
+        .firework.red { background: radial-gradient(circle, rgba(255,150,150,1) 0%, rgba(255,0,0,0) 50%); }
+        .firework.blue { background: radial-gradient(circle, rgba(150,150,255,1) 0%, rgba(0,0,255,0) 50%); }
+        .firework.green { background: radial-gradient(circle, rgba(150,255,150,1) 0%, rgba(0,255,0,0) 50%); }
+        .firework.yellow { background: radial-gradient(circle, rgba(255,255,150,1) 0%, rgba(255,255,0,0) 50%); }
+        .firework.gold { background: radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(255,215,0,0) 50%); } /* Gold firework */
+
+        /* Increased number of fireworks and duration for impact */
+        @keyframes firework-animation {
+            0% {
+                transform: scale(0) translate(0, 0);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(60) translate(var(--tx, 0), var(--ty, 0)); /* Increased spread */
+                opacity: 0;
+            }
+        }
+
+        /* --------------- Mantra / Shlok --------------- */
+        .mantra {
+            font-size: 1em;
+            margin-top: 30px;
+            color: #8b4513;
+            opacity: 0.8;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* New styles for the share dialog */
+        .share-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100; /* Higher than main content */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .share-dialog.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .share-dialog-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .share-dialog-content h2 {
+            color: #b8860b;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .share-options button {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            background-color: #25D366; /* WhatsApp green */
+            color: white;
+            font-size: 1.2em;
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .share-options button:hover {
+            background-color: #128C7E;
+        }
+
+        .share-options .sms-button {
+            background-color: #007bff; /* Blue for SMS */
+        }
+        .share-options .sms-button:hover {
+            background-color: #0056b3;
+        }
+
+        .share-options .copy-link-button {
+            background-color: #6c757d; /* Grey for copy link */
+            margin-top: 25px;
+        }
+        .share-options .copy-link-button:hover {
+            background-color: #545b62;
+        }
+
+        .share-dialog-content .close-button {
+            background-color: #f8f9fa;
+            color: #343a40;
+            border: 1px solid #ced4da;
+            font-size: 1em;
+            padding: 10px 20px;
+            margin-top: 20px;
+        }
+        .share-dialog-content .close-button:hover {
+            background-color: #e2e6ea;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div> <!-- Subtle background -->
+
+    <div class="container">
+        <div class="animation-container">
+            <!-- Yahaan aapki laxmi.gif image aayegi -->
+            <img src="laxmi.gif" alt="Goddess Lakshmi Animation">
+        </div>
+
+        <div id="senderSection">
+            <h1>Happy Diwali!</h1>
+            <div class="input-section">
+                <label for="senderName">Apna Naam Likhein:</label>
+                <input type="text" id="senderName" placeholder="Jaise: Kuldeep">
+                <button onclick="generateAndShowShareOptions()">Bhejo!</button> <!-- Changed button text -->
+            </div>
+            <div id="shareSection" class="hidden">
+                <p>Apne dosto ko bhejne ke liye link copy karein:</p>
+                <p id="shareLink"></p>
+                <!-- WhatsApp button is now integrated into the dialog -->
+            </div>
+        </div>
+
+        <div id="receiverSection" class="hidden">
+            <h1 id="greetingTitle">Happy Diwali!</h1>
+            <div class="greeting-section">
+                <p id="welcomeMessage"></p>
+                <label for="receiverName">Apna Naam Likhein:</label>
+                <input type="text" id="receiverName" placeholder="Apna naam yahaan type karein">
+                <button onclick="displayFinalMessage()">Message Dekhein</button>
+            </div>
+        </div>
+
+        <div class="mantra">
+            "ॐ श्री महालक्ष्म्यै च विद्महे विष्णु पत्न्यै च धीमहि तन्नो लक्ष्मी प्रचोदयात्"
+            <br>
+            "शुभ दीपावली!"
+        </div>
+    </div>
+
+    <!-- Share Dialog -->
+    <div id="shareDialog" class="share-dialog">
+        <div class="share-dialog-content">
+            <h2>Share This Diwali Wish!</h2>
+            <p id="dialogShareLink"></p>
+            <div class="share-options">
+                <button class="whatsapp-share-button" onclick="shareVia('whatsapp')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/1200px-WhatsApp.svg.png" alt="WhatsApp Logo">
+                    WhatsApp
+                </button>
+                <button class="sms-button" onclick="shareVia('sms')">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="white"> <!-- SMS Icon -->
+                        <path d="M437.1 111.2L306.4 37.8C301.3 35.3 294.9 35.3 289.8 37.8L214.2 70.4C209.1 72.9 202.7 72.9 197.6 70.4L73.9 37.8C68.8 35.3 62.4 35.3 57.3 37.8L18.9 60.3C14.3 62.1 11.2 66.3 11.2 71.1V440.9C11.2 445.7 14.3 449.9 18.9 451.7L73.9 474.2C79 476.7 85.3 476.7 90.4 474.2L166 441.6C171.1 439.1 177.5 439.1 182.6 441.6L258.2 474.2C263.3 476.7 269.7 476.7 274.8 474.2L437.1 111.2zM418.8 148.5l-120.7 75.6c-5.1 3.2-11.5 3.2-16.6 0L260.2 164.1l-120.7 75.6c-5.1 3.2-11.5 3.2-16.6 0L73.9 148.5c-4.6-2.9-4.6-9.7 0-12.6l97.6-61.1c5.1-3.2 11.5-3.2 16.6 0L200 170.4l120.7-75.6c5.1-3.2 11.5-3.2 16.6 0l120.7 75.6c4.6 2.9 4.6 9.7 0 12.6L418.8 148.5z"/>
+                    </svg>
+                    SMS
+                </button>
+                <button class="copy-link-button" onclick="copyLinkToClipboard()">Copy Link</button>
+            </div>
+            <button class="close-button" onclick="hideShareDialog()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to generate a single firework
+        function generateFirework(x, y, colorClass) {
+            const firework = document.createElement('div');
+            firework.classList.add('firework', colorClass);
+
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+
+            // Determine random spread direction using CSS variables
+            const angle = Math.random() * Math.PI * 2;
+            const spreadDistance = Math.random() * 180 + 70; // Increased spread distance
+
+            const tx = Math.cos(angle) * spreadDistance;
+            const ty = Math.sin(angle) * spreadDistance;
+
+            firework.style.setProperty('--tx', `${tx}px`);
+            firework.style.setProperty('--ty', `${ty}px`);
+
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+
+            document.body.appendChild(firework);
+
+            // Remove firework after animation ends
+            firework.addEventListener('animationend', () => {
+                firework.remove();
+            });
+        }
+
+        // Function to create multiple random fireworks
+        function createRandomFireworks(num = 15, spreadOriginX = window.innerWidth / 2, spreadOriginY = window.innerHeight * 0.7) {
+            const colors = ['red', 'blue', 'green', 'yellow', 'gold'];
+            for (let i = 0; i < num; i++) {
+                const x = spreadOriginX; // Start from a central point for better spread
+                const y = spreadOriginY;
+
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const delay = Math.random() * 2000; // Stagger fireworks, slightly increased delay range
+                setTimeout(() => generateFirework(x, y, color), delay);
+            }
+        }
+
+        // Function to generate the shareable link and show share options
+        function generateAndShowShareOptions() {
+            const senderNameInput = document.getElementById('senderName');
+            const senderName = senderNameInput.value.trim();
+
+            if (!senderName) {
+                alert("Kripya apna naam likhein!");
+                senderNameInput.focus();
+                return;
+            }
+
+            const baseUrl = window.location.href.split('?')[0]; // Get current URL without query params
+            const shareUrl = `${baseUrl}?sender=${encodeURIComponent(senderName)}`;
+
+            document.getElementById('shareLink').textContent = shareUrl; // Update hidden link display
+            document.getElementById('dialogShareLink').textContent = shareUrl; // Update link in dialog
+
+            document.getElementById('senderSection').classList.add('hidden');
+            document.getElementById('receiverSection').classList.remove('hidden'); // Show receiver section for next step
+
+            // Show the share dialog
+            document.getElementById('shareDialog').classList.add('visible');
+
+            // Trigger fireworks when share options are shown
+            createRandomFireworks(40, window.innerWidth * 0.7, window.innerHeight * 0.5); // Increased number for sender's link generation
+        }
+
+        // Function to handle sharing via different methods
+        function shareVia(method) {
+            const linkToShare = document.getElementById('dialogShareLink').textContent;
+            const senderName = new URLSearchParams(window.location.search).get('sender') || document.getElementById('senderName').value.trim(); // Get sender name for message
+
+            if (!linkToShare) {
+                alert("Link generate nahi hua hai.");
+                return;
+            }
+
+            let messageText = `Happy Diwali! Ek Shubh Kamna! ✨\n\n${linkToShare}`;
+            // If sender name is available from URL or input, include it in the message
+            if (senderName) {
+                messageText = `Happy Diwali from ${decodeURIComponent(senderName)}! Ek Shubh Kamna! ✨\n\n${linkToShare}`;
+            }
+
+            const encodedText = encodeURIComponent(messageText);
+
+            if (method === 'whatsapp') {
+                const whatsappUrl = `whatsapp://send?text=${encodedText}`;
+                window.open(whatsappUrl, '_blank');
+            } else if (method === 'sms') {
+                const smsUrl = `sms:?body=${encodedText}`; // For iOS and some Android browsers
+                window.open(smsUrl, '_blank');
+                // For Android, a more specific intent might be needed, but 'sms:?body=' is often supported.
+            }
+            // For other methods, you might need specific handling or a generic share intent.
+            // For simplicity, we are focusing on WhatsApp and SMS.
+        }
+
+        // Function to copy link to clipboard
+        function copyLinkToClipboard() {
+            const linkToShare = document.getElementById('dialogShareLink').textContent;
+            navigator.clipboard.writeText(linkToShare).then(() => {
+                alert('Link copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Could not copy link. Please copy it manually.');
+            });
+        }
+
+        // Function to close the share dialog
+        function hideShareDialog() {
+            document.getElementById('shareDialog').classList.remove('visible');
+        }
+
+        // On page load, check if it's a receiver's view or sender's initial view
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderNameFromUrl = urlParams.get('sender');
+
+            if (senderNameFromUrl) {
+                // This is the receiver's view
+                const decodedSenderName = decodeURIComponent(senderNameFromUrl);
+                document.getElementById('senderSection').classList.add('hidden');
+                document.getElementById('receiverSection').classList.remove('hidden');
+                document.getElementById('welcomeMessage').innerHTML = `Khush Rahiye aur <span style="color: #b8860b; font-weight: bold;">Happy Diwali</span> from <strong>${decodedSenderName}</strong>!`;
+                document.getElementById('greetingTitle').textContent = `Happy Diwali ${decodedSenderName}!`;
+                createRandomFireworks(50, window.innerWidth * 0.3, window.innerHeight * 0.4); // More fireworks for receiver
+            } else {
+                // This is the sender's initial view
+                document.getElementById('receiverSection').classList.add('hidden');
+                // Optionally start some background fireworks for sender too
+                createRandomFireworks(20, window.innerWidth / 2, window.innerHeight * 0.3); // Moderate fireworks for sender's initial view
+            }
+        };
+
+        // Function to display the final greeting message
+        function displayFinalMessage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderNameFromUrl = urlParams.get('sender'); // Get sender name from URL
+
+            const receiverNameInput = document.getElementById('receiverName');
+            const receiverName = receiverNameInput.value.trim();
+
+            if (!receiverName) {
+                alert("Kripya apna naam likhein!");
+                receiverNameInput.focus();
+                return;
+            }
+
+            let finalGreeting = `Happy Diwali <strong style="color: #b8860b;">${receiverName}</strong>`;
+
+            if (senderNameFromUrl) {
+                const decodedSenderName = decodeURIComponent(senderNameFromUrl);
+                finalGreeting += ` from <strong style="color: #b8860b;">${decodedSenderName}</strong>!`;
+                document.getElementById('greetingTitle').textContent = `Happy Diwali ${receiverName}!`;
+            } else {
+                finalGreeting += "!";
+                document.getElementById('greetingTitle').textContent = `Happy Diwali ${receiverName}!`;
+            }
+
+            document.getElementById('welcomeMessage').innerHTML = finalGreeting;
+
+            // Hide input and button after displaying the message
+            document.querySelector('.greeting-section label').classList.add('hidden');
+            document.querySelector('.greeting-section input[type="text"]').classList.add('hidden');
+            document.querySelector('.greeting-section button').classList.add('hidden');
+
+            createRandomFireworks(70, window.innerWidth / 2, window.innerHeight * 0.8); // Maximum fireworks for the final message
+        }
+    </script>
+</body>
+</html>
